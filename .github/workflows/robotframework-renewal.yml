@@ -1,0 +1,36 @@
+name: Robot Framework -selaintestit
+
+on:
+  push:
+    branches:
+      - development/robotframework-renewal
+
+permissions:
+  contents: read
+
+jobs:
+  selaintestit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Asenna riippuvuudet
+        run: |
+          python -m pip install -r robotframework/requirements.txt
+          rfbrowser install chromium
+      - name: Käynnistä Flask ja aja selaintestit
+        run: |
+          python robotframework/kaynnista_testipalvelin.py &
+          palvelin=$!
+          trap 'kill "$palvelin" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:5000/ --output /dev/null
+          python -m robot --outputdir robotframework/tulokset robotframework/tests
+      - name: Tallenna testiraportti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robotframework-tulokset
+          path: robotframework/tulokset/

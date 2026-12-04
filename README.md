@@ -6,7 +6,7 @@ Kurssilla harjoitellaan Python-koodin yksikkötestausta ja verkkosovelluksen hyv
 | --- | --- |
 | [Yksikkötestaus unittestillä](unittest/) | Testien kirjoittaminen, ajaminen ja tulosten tulkinta kuuden esimerkin avulla |
 | [Flask-verkkosovelluksen testaaminen](flask/) | Testitapausten kirjaaminen, selaintestaus ja testien automatisointi Flaskin testiasiakkaalla |
-| [Robot Framework](robotframework/) | Selaimella ajettava hyväksymistesti ja testiraportin lukeminen |
+| [Robot Framework](robotframework/) | Flask-sovelluksen hyväksymistestit selaimella ja testiraportin tulkinta |
 
 ## Millä tasolla testataan?
 
@@ -31,7 +31,7 @@ Yksikkötestit käyttävät Pythonin vakiokirjastoa. Flask- ja Robot Framework -
 | Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
 | macOS ja Linux | `source .venv/bin/activate` |
 
-Asenna sitten harjoitusten riippuvuudet komennolla `python -m pip install -r requirements.txt`.
+Asenna Flask-harjoituksen riippuvuudet komennolla `python -m pip install -r requirements.txt`. Robot Framework -osion asennus sisältää myös selaintestauksen kirjaston ja selaimen. Noudata [osion omaa asennusohjetta](robotframework/#1-asenna-työkalut).
 
 ## Dokumentaatio ja lisenssi
 

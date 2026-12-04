@@ -11,6 +11,7 @@ venv.bak/
 *.db
 
 # Robot Framework logs and reports
+/robotframework/tulokset/
 log.html
 output.xml
 report.html
