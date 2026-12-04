@@ -1,82 +1,23 @@
-# Flask CRUD
+# Flask-harjoitussovellus
 
-## Description
+Sovellus on paikallinen testauksen kohde. Sillä voi luoda käyttäjätunnuksen, kirjautua sisään ja ulos sekä lisätä, muokata ja poistaa tuotteita. Sovellus käyttää SQLite-tietokantaa.
 
-This project is a Flask web application that allows users to sign up, log in, and manage data through CRUD (Create, Read, Update, Delete) operations. The application uses an SQLite database to store user credentials and data entries.
+## Käynnistä paikallisesti
 
-## Features
+1. Luo virtuaaliympäristö ja asenna riippuvuudet [repositoriossa annettujen ohjeiden](../README.md) mukaan.
+2. Luo `flask/`-kansioon `.env`-tiedosto. Voit luoda harjoituskäyttöön satunnaisen avaimen komennolla `python -c "import secrets; print(secrets.token_hex(32))"`. Kirjoita tulostunut arvo tiedostoon riville `SECRET_KEY=oma_avain` kohdan `oma_avain` tilalle.
+3. Suorita repositorion juuresta:
 
-- User Authentication:
-  - Sign up: Users can create a new account.
-  - Log in: Users can access their account.
-  - Log out: Users can sign out of the application.
-- Data Management:
-  - Create: Add new data entries.
-  - Read: View a list of existing data entries.
-  - Update: Modify existing data entries.
-  - Delete: Remove data entries.
-- Responsive UI with Bootstrap.
-
-## Configuration
-
-1. Create a `.env` file in the root directory.
-2. Add your secret key to the `.env` file:
-   ```
-   SECRET_KEY=your_secret_key_here
+   ```sh
+   cd flask
+   python db_setup.py
+   python app.py
    ```
 
-## Database Setup
+4. Avaa selaimessa [http://127.0.0.1:5000/](http://127.0.0.1:5000/). Pysäytä sovellus komentorivillä näppäinyhdistelmällä Ctrl+C.
 
-To set up the database, run the `db_setup.py` script:
+Tietokanta luodaan `flask/database.db`-tiedostoon. Käytä testidataa ja omaa harjoitustunnusta.
 
-```sh
-python db_setup.py
-```
+## Harjoitus
 
-This script will create an SQLite database file named `database.db` with the required tables.
-
-```
-Database: database.db
-
-Table: users
-+------------+-------------+
-| Column     | Type        |
-+------------+-------------+
-| id         | INTEGER     |
-| username   | TEXT        |
-| password   | TEXT        |
-+------------+-------------+
-
-Table: data
-+------------+-------------+
-| Column     | Type        |
-+------------+-------------+
-| id         | INTEGER     |
-| product    | TEXT        |
-| quantity   | INTEGER     |
-| price      | REAL        |
-+------------+-------------+
-```
-
-## Running the Application
-
-To run the application, use the following command:
-
-```sh
-python app.py
-```
-
-The application will be accessible at `http://127.0.0.1:5000/`.
-
-## Note on Application Flaws
-
-Intentional Flaws: This application intentionally contains certain flaws or areas that may require improvement or bug fixes. These have been left as part of the project to encourage users to identify and document them as part of their testing and documentation process.
-
-These intentional flaws might include, but are not limited to:
-
-- Potential security vulnerabilities.
-- Inefficiencies in code logic.
-- User experience issues.
-- Error handling deficiencies.
-
-Users are encouraged to thoroughly test the application and document any identified flaws or improvement areas in the test documentation or issue tracker.
+Kirjaudu sisään ja lisää tuote. Tarkista, että nimi, määrä ja hinta näkyvät tuotelistalla. Muuta määrää, tarkista tallennettu arvo ja poista tuote. Kirjaa jokaiselle vaiheelle odotettu ja havaittu tulos. Käytä lopuksi uloskirjautumista osana käyttäjäpolkua.
