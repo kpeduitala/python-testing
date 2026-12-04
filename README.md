@@ -5,7 +5,7 @@ Kurssilla harjoitellaan Python-koodin yksikkötestausta ja verkkosovelluksen hyv
 | Materiaali | Mitä harjoitellaan |
 | --- | --- |
 | [Yksikkötestaus unittestillä](unittest/) | Testien kirjoittaminen, ajaminen ja tulosten tulkinta kuuden esimerkin avulla |
-| [Flask-harjoitussovellus](flask/) | Paikallisen verkkosovelluksen käynnistäminen testauksen kohteeksi |
+| [Flask-verkkosovelluksen testaaminen](flask/) | Testitapausten kirjaaminen, selaintestaus ja testien automatisointi Flaskin testiasiakkaalla |
 | [Robot Framework](robotframework/) | Selaimella ajettava hyväksymistesti ja testiraportin lukeminen |
 
 ## Millä tasolla testataan?

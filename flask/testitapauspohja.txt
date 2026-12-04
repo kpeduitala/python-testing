@@ -1,0 +1,31 @@
+TESTITAPAUS
+
+Tunnus ja nimi:
+Lähtötilanne:
+Vaiheet ja testidata:
+1.
+2.
+Odotettu tulos:
+Havaittu tulos:
+Tila: Läpäisty / Hylätty / Estynyt / Ei ajettu
+Lisätiedot (tarvittaessa):
+
+Kopioi lohko kutakin tapausta varten. Kirjaa odotettu tulos ennen ajoa.
+Kirjaa havaittu tulos ajon jälkeen ja jätä näkyviin yksi tila.
+
+Läpäisty = havainto vastaa odotusta.
+Hylätty = havainto poikkeaa odotuksesta.
+Estynyt = jokin esti testin suorittamisen. Kerro, mikä esti ajon.
+Ei ajettu = testiä ei ole vielä suoritettu.
+
+ESIMERKKI ENNEN AJOA
+
+Tunnus ja nimi: FL-01 – Onnistunut rekisteröityminen
+Lähtötilanne: Sovellus on käynnissä, testaaja on kirjautunut ulos ja tunnus testi01 on vapaa.
+Vaiheet ja testidata:
+1. Avaa rekisteröintisivu /signup.
+2. Syötä käyttäjätunnus testi01 ja harjoitussalasana Harjoitussalasana01!. Lähetä lomake.
+3. Kirjaudu sisään samoilla harjoitustiedoilla.
+Odotettu tulos: Rekisteröinti ohjaa kirjautumissivulle. Kirjautumisen jälkeen etusivu avautuu ja valikossa näkyy Kirjaudu ulos.
+Havaittu tulos: Täytetään ajon jälkeen.
+Tila: Ei ajettu

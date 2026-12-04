@@ -1,16 +1,21 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from contextlib import closing
 import sqlite3
-from werkzeug.security import generate_password_hash, check_password_hash
-from dotenv import load_dotenv
 import os
 
-load_dotenv()  # Load environment variables from .env file
+from flask import Flask, render_template, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv
+
+from db_setup import DATABASE_PATH
+
+load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY')
+app.config['DATABASE'] = DATABASE_PATH
 
 def get_db_connection():
-    conn = sqlite3.connect('database.db')
+    conn = sqlite3.connect(app.config['DATABASE'])
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -25,15 +30,35 @@ def home():
 def signup():
     if session.get('logged_in'):
         return redirect(url_for('home'))
-    if request.method == 'POST':
-        hashed_password = generate_password_hash(request.form['password'])
-        conn = get_db_connection()
-        conn.execute('INSERT INTO users (username, password) VALUES (?, ?)',
-                     (request.form['username'], hashed_password))
-        conn.commit()
-        conn.close()
-        return redirect(url_for('login'))
-    return render_template('signup.html')
+    if request.method == 'GET':
+        return render_template('signup.html')
+
+    username = request.form.get('username', '')
+    password = request.form.get('password', '')
+    if not username.strip() or not password.strip():
+        return render_template(
+            'signup.html',
+            error='Anna käyttäjätunnus ja salasana.',
+            username=username,
+        ), 400
+
+    hashed_password = generate_password_hash(password)
+    with closing(get_db_connection()) as conn, conn:
+        result = conn.execute(
+            'INSERT INTO users (username, password) VALUES (?, ?) '
+            'ON CONFLICT(username) DO NOTHING',
+            (username, hashed_password),
+        )
+        user_created = result.rowcount == 1
+
+    if not user_created:
+        return render_template(
+            'signup.html',
+            error='Käyttäjätunnus on jo käytössä.',
+            username=username,
+        ), 409
+
+    return redirect(url_for('login'))
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
