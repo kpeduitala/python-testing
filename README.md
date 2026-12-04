@@ -1,66 +1,41 @@
-# Python Testing Repository ![Status](https://img.shields.io/badge/status-work_in_progress-important)
+# Python-ohjelmistotestaus
 
-## Overview
+Kurssilla harjoitellaan Python-koodin yksikkötestausta ja verkkosovelluksen hyväksymistestausta.
 
-This repository is a resource for different types of testing in Python. It includes example Flask web application, examples for Robot Framework, and Python's built-in `unittest` framework.
+| Materiaali | Mitä harjoitellaan |
+| --- | --- |
+| [Yksikkötestaus unittestillä](unittest/) | Testien kirjoittaminen, ajaminen ja tulosten tulkinta kuuden esimerkin avulla |
+| [Flask-harjoitussovellus](flask/) | Paikallisen verkkosovelluksen käynnistäminen testauksen kohteeksi |
+| [Robot Framework](robotframework/) | Selaimella ajettava hyväksymistesti ja testiraportin lukeminen |
 
-## Contents
+## Millä tasolla testataan?
 
-- **flask/**: Contains a Flask web application that can be used to test web-automation.
-- **robotframework/**: Includes examples of acceptance testing using Robot Framework, an open-source automation framework for acceptance testing and RPA (Robotic Process Automation).
-- **unittest/**: Provides examples for using Python's built-in `unittest` framework for writing and running unit tests.
+- **Yksikkötesti** tarkistaa yhden toiminnon, esimerkiksi kahden luvun yhteenlaskun.
+- **Integraatiotesti** tarkistaa, toimivatko osat yhdessä, esimerkiksi tallentaako sovellus lomakkeella annetun tuotteen tietokantaan.
+- **Hyväksymistesti** tarkistaa käyttäjän näkökulmasta, täyttyykö sovittu vaatimus. Esimerkiksi lisätyn tuotteen pitää näkyä tuotelistalla.
 
-## What is Testing?
+## Aloita yksikkötesteistä
 
-Testing in software development is the process of evaluating software to verify that it meets the required results. It's crucial for ensuring software quality, finding and fixing bugs, and validating that the software is fit for use.
-
-## Types of Testing
-
-- **Unit Testing**: Testing individual components or pieces of code for correctness. Typically, this is done at the function level.
-- **Integration Testing**: Testing the interaction between integrated units/modules as a group.
-- **Acceptance Testing**: Testing the entire application in a real-world scenario to ensure it meets the business requirements.
-
-## Getting started
-
-Clone the repository to your own machine using git
+Asenna Python ja avaa komentorivi. Aja seuraavat komennot. Jos järjestelmäsi komento on `python3`, käytä sitä `python`-komennon tilalla.
 
 ```sh
-git clone https://github.com/kpeduitala/python-testing
+git clone https://github.com/kpeduitala/python-testing.git
+cd python-testing
+python -m unittest discover -s unittest -v
 ```
 
-### Setting Up a Virtual Environment
+Yksikkötestit käyttävät Pythonin vakiokirjastoa. Flask- ja Robot Framework -harjoitusten riippuvuuksille kannattaa tehdä oma virtuaaliympäristö. Suorita ensin repositorion juuressa `python -m venv .venv` ja aktivoi ympäristö käyttöjärjestelmäsi komennolla.
 
-To isolate the testing environment, it's recommended to use virtual environment:
+| Ympäristö | Aktivointi |
+| --- | --- |
+| Windows PowerShell | `.\.venv\Scripts\Activate.ps1` |
+| macOS ja Linux | `source .venv/bin/activate` |
 
-```sh
-# Create a virtual environment
-python -m venv venv
+Asenna sitten harjoitusten riippuvuudet komennolla `python -m pip install -r requirements.txt`.
 
-# Activate the virtual environment
-# On Windows
-venv\Scripts\activate
-# On Unix or MacOS
-source venv/bin/activate
-```
+## Dokumentaatio ja lisenssi
 
-### Installing Dependencies
-
-To install dependencies, run:
-
-```sh
-pip install -r requirements.txt
-```
-
-## Useful Links
-
-- **Flask**: [Flask Documentation](https://flask.palletsprojects.com/)
-- **Robot Framework**: [Robot Framework User Guide](https://robotframework.org/)
-- **Unittest**: [Python Unittest Documentation](https://docs.python.org/3/library/unittest.html)
-
-## Contributing
-
-Contributions to this repository are welcome. Please adhere to the guidelines set forth in each subfolder's README.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+- [Pythonin unittest-dokumentaatio](https://docs.python.org/3/library/unittest.html)
+- [Flaskin dokumentaatio](https://flask.palletsprojects.com/)
+- [Robot Frameworkin dokumentaatio](https://robotframework.org/)
+- [MIT-lisenssi](LICENSE)

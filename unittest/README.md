@@ -1,81 +1,56 @@
-# Python Unittest Framework
+# Yksikkötestaus Pythonin unittestillä
 
-## Description
+Harjoittele ensin yhden testin ajamista. Etene sitten tavallisista syötteistä virhetilanteisiin, toistuviin testitapauksiin, testien valmisteluun ja riippuvuuden korvaamiseen.
 
-Python's built-in `unittest` is a unit testing framework inspired by JUnit and has similar features as major unit testing frameworks in other languages. It supports test automation, sharing of setup and shutdown code, aggregation of tests into collections, and independence of the tests from the reporting framework.
-
-## Features
-
-- **Test Cases**: Writing individual test cases to test specific functionalities.
-- **Test Suites**: Grouping test cases into suites for comprehensive testing.
-- **Test Fixtures**: Setup and teardown routines for preparing test environments and cleaning up afterward.
-- **Test Runners**: Running tests with a customizable level of detail in test reports.
-
-## Writing Tests
-
-A basic test case using `unittest` is structured as follows:
-
-```python
-import unittest
-
-class MyTestCase(unittest.TestCase):
-    def setUp(self):
-        # Code to set up test environment, executed before each test
-        pass
-
-    def test_something(self):
-        # Actual test case
-        self.assertEqual(True, True)
-
-    def tearDown(self):
-        # Code to clean up after the test, executed after each test
-        pass
-
-if __name__ == '__main__':
-    unittest.main()
-```
-
-In Python's unittest framework, **setUp** and **tearDown** are special methods that you can define in your test class. They are used for setting up and tearing down the environment before and after each test method, respectively. These methods are useful for repetitive tasks that need to occur around each test case.
-setUp Method
-
-### setUp
-
-is called before each test method in the test class. It's typically used to set up a consistent state of the system (like initializing objects or setting up database connections) before each test is run.
-
-### tearDown
-
-is called after each test method in the test class. It's used to clean up the system state after a test method finishes, like closing database connections or cleaning up temporary files.
-
-**Example:**
-
-```python
-import unittest
-import tempfile
-import os
-
-class MyTest(unittest.TestCase):
-
-    def setUp(self):
-        # Create a temporary file
-        self.temp_file = tempfile.NamedTemporaryFile(delete=False)
-
-    def test_temp_file(self):
-        # Test that the file was created
-        self.assertTrue(os.path.exists(self.temp_file.name))
-
-    def tearDown(self):
-        # Remove the temporary file after the test
-        os.remove(self.temp_file.name)
-```
-
-Here, **setUp** creates a temporary file, and **tearDown** removes it after each test method. This ensures that the file system is cleaned up, and no temporary files are left behind.
-
-## Running Tests
-
-The repository includes a basic "Hello World" python script and a unit test as an introduction to writing tests with `unittest`. The test verifies a simple function that returns the string "Hello, World!".
-
-To run this test, execute:
+Aja koko kokonaisuus repositorion juuresta.
 
 ```sh
-python -m unittest test_hello_world
+python -m unittest discover -s unittest -v
 ```
+
+Kun olet `unittest`-kansiossa, voit ajaa yhden osion esimerkiksi komennolla `python -m unittest -v test_scripts` tai kaikki osiot komennolla `python -m unittest discover -v`. Löytökomento etsii oletuksena tiedostot, joiden nimi vastaa mallia `test*.py`. Testimetodin nimen pitää alkaa etuliitteellä `test`. Tässä materiaalissa käytetään selkeyden vuoksi muotoja `test_*.py` ja `test_...`.
+
+## 1. Ensimmäinen testi
+
+Avaa [test_hello_world.py](test_hello_world.py) ja [hello_world.py](hello_world.py). Testiluokka perii `unittest.TestCase`-luokan. Testi kutsuu funktiota ja vertaa palautusarvoa odotettuun merkkijonoon.
+
+Aja `unittest`-kansiossa `python -m unittest -v test_hello_world`. Muuta testin odotettua merkkijonoa hetkeksi, aja testi uudelleen ja etsi tulosteesta `FAIL` ja `AssertionError`. Palauta sitten alkuperäinen odotusarvo.
+
+## 2. Tavalliset syötteet ja raja-arvot
+
+Tutki [test_scripts.py](test_scripts.py) ja [scripts.py](scripts.py). Valmistele ensin syöte, kutsu testattavaa funktiota ja tarkista tulos. Kutsu `assertEqual(todellinen, odotettu)` näyttää epäonnistuessaan vertailun molemmat arvot. Käytä totuusarvoille tarvittaessa `assertTrue`- tai `assertFalse`-tarkistusta.
+
+Yhteenlaskuesimerkissä `add(6, 7)` palauttaa arvon `13`. Kirjoita oma testi vähennys- tai kertolaskulle ja sisällytä siihen esimerkiksi luku `0`.
+
+Tiedoston `unittest.main(verbosity=2)` vaikuttaa, kun ajat tiedoston suoraan. Komennolla `python -m unittest` tulostuksen tarkkuus valitaan `-v`-valitsimella. Yksityiskohtaisessa tulosteessa näkyy testin docstring-kuvaus, jos sellainen on määritelty.
+
+## 3. Odotetut poikkeukset
+
+Tutki [test_exceptions.py](test_exceptions.py). Tarvittaessa virheellinen syöte kuuluu funktion määriteltyyn toimintaan. `with self.assertRaises(ValueError):` tarkistaa, että lohkon sisällä syntyy odotetun tyyppinen poikkeus.
+
+Kirjoita testi tapaukselle, jossa myös jaettava on nolla. Tarkista ensin poikkeuksen tyyppi. Kokeile seuraavaksi `assertRaisesRegex`-tarkistusta, jos haluat varmistaa myös osan virheilmoituksesta.
+
+## 4. Alitestit
+
+Tutki [test_subtests.py](test_subtests.py). Kun sama sääntö tarkistetaan usealla syötteellä, käytä silmukassa `with self.subTest(...):`. Epäonnistuneen alitestin tuloste kertoo, millä syötteellä virhe havaittiin. Yksi testimetodi lasketaan yhdeksi testiksi, vaikka se suorittaisi useita alitestejä.
+
+Lisää parillisuustestiin uusi negatiivinen parillinen luku ja tarkista, että se läpäisee testin.
+
+## 5. Testin valmistelu ja siivous
+
+Tutki [test_fixtures.py](test_fixtures.py) ja [number_file.py](number_file.py). `setUp` suoritetaan ennen jokaista testimetodia. `TemporaryDirectory` antaa jokaiselle testille oman hakemiston. Rekisteröity `addCleanup` siivoaa hakemiston myös testin epäonnistuessa. `tearDown` on vaihtoehto testin jälkeen tehtäville toimille, kun `setUp` on onnistunut.
+
+Lisää testi tiedostolle, jonka ensimmäinen rivi on tyhjä ja toisella rivillä on kokonaisluku. Tarkista tulos.
+
+## 6. Riippuvuuden korvaaminen mockilla
+
+Tutki [test_mock.py](test_mock.py). Testaa lukujen käsittelyä korvaamalla hetkeksi `Path.read_text` siinä moduulissa, jossa sitä kutsutaan. `patch` palauttaa alkuperäisen toteutuksen lohkosta poistuttaessa. Mockilla voit määrittää palautusarvon tai poikkeuksen ja tarkistaa, millä argumenteilla riippuvuutta kutsuttiin.
+
+Muuta mockin palauttamaa tekstiä ja lisää odotettuun listaan sitä vastaava luku. Vertaa tämän testin valmistelua osion 5 oikeaa tiedostoa käyttävään testiin.
+
+## Tulosten tulkinta
+
+- `OK` kertoo, että löydetyt testit onnistuivat. Tarkista myös testien määrä. Tämän materiaalin koko ajon odotettu määrä on **15 testiä**.
+- `FAIL` tarkoittaa tyypillisesti, että testin tarkistus epäonnistui.
+- `ERROR` tarkoittaa, että testin aikana syntyi odottamaton poikkeus.
+- `Ran 0 tests` tarkoittaa, ettei yhtään testiä löydetty. Tarkista työhakemisto, tiedoston nimi ja metodin nimen etuliite.
